@@ -228,6 +228,7 @@ async function createPost(req, res, next) {
 async function getPosts(req, res, next) {
     try{
         const userId = req.user.id;
+        const isAdmin = req.user.role === 'admin';
 
         const { rows } = await pool.query(
             `SELECT
@@ -242,6 +243,7 @@ async function getPosts(req, res, next) {
             JOIN facesmash_users u
                 ON u.id = p.user_id
             WHERE
+                $2 = TRUE
                 p.user_id = $1
                 OR p.visibility = 'Public'
                 OR (
@@ -256,7 +258,7 @@ async function getPosts(req, res, next) {
                     )
                 )
             ORDER BY p.created_at DESC`,
-            [userId]
+            [userId, isAdmin]
         )
 
         return sendSuccess(res, { posts: rows });
