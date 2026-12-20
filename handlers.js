@@ -244,7 +244,7 @@ async function getPosts(req, res, next) {
                 ON u.id = p.user_id
             WHERE
                 $2 = TRUE
-                p.user_id = $1
+                OR p.user_id = $1
                 OR p.visibility = 'Public'
                 OR (
                     p.visibility = 'Friends'
