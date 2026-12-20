@@ -47,6 +47,7 @@ v1.post('/login', h.login);
 v1.get('/whoami', verifySession, h.whoami);
 
 v1.post('/friends', verifySession, h.addFriend);
+v1.delete('/friends/:id', verifySession, h.removeFriend);
 v1.get('/friends', verifySession, h.getFriends);
 
 v1.get('/users',verifySession, h.getAllUsers);

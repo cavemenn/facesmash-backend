@@ -123,6 +123,40 @@ async function addFriend(req, res, next){
     }
 }
 
+async function removeFriend(req, res, next){
+    try {
+        const userId = req.user.id;
+        const friendId = req.body.friend_id;
+        const uuidRegex =/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+        if (typeof friendId !== 'string' || !friendId.trim()) {
+            return next(new ApiError(400, 'Bad Request', 'Friend ID is required'))
+        }
+
+        if (!uuidRegex.test(friendId.trim())){
+            return next(new ApiError(400, 'Bad Request', 'Invalid Friend ID'))
+        }
+
+        if (userId === friendId) return next(new ApiError(400, 'Bad Request', 'You cannot add unfriend yourself'));
+
+
+        const { rows } = await pool.query(
+            `DELETE FROM facesmash_friendships
+            WHERE (user_id = $1 AND friend_id = $2)
+            OR (user_id = $2 AND friend_id = $1)
+            RETURNING id`,
+            [userId, friendId]
+        )
+
+        if (rows.length === 0) return next(new ApiError(404, 'Not Found', 'Friendship does not exist'));
+
+        return sendSuccess(res, {message: 'Friend removed successfully'});
+
+    } catch(err){
+        next(err);
+    }
+}
+
 async function getFriends(req, res, next){
     try{
         const userId = req.user.id;
@@ -482,6 +516,7 @@ module.exports = {
     login,
     whoami,
     addFriend,
+    removeFriend,
     getFriends,
     createPost,
     getPosts,
