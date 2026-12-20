@@ -1,1 +1,358 @@
-Express starter
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceSmash API Documentation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #242424;
+        }
+
+        header {
+            background: #20232a;
+            color: white;
+            padding: 35px 8%;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+
+        header p {
+            color: #c5c5c5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-top: 35px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .endpoint {
+            background: white;
+            border-radius: 8px;
+            margin: 15px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .method {
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            color: white;
+        }
+
+        .GET { background: #16803c; }
+        .POST { background: #2563eb; }
+        .PATCH { background: #d97706; }
+        .DELETE { background: #dc2626; }
+
+        .route {
+            font-family: monospace;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .auth {
+            margin-left: auto;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .endpoint p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        pre {
+            background: #20232a;
+            color: #e5e7eb;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .tag {
+            font-size: 12px;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        code {
+            color: #2563eb;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 25px 20px;
+            }
+
+            .auth {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FaceSmash API</h1>
+    <p>REST API Documentation</p>
+    <p>Version 1.0</p>
+</header>
+
+<div class="container">
+
+    <div class="info">
+        <h2>Introduction</h2>
+        <p>
+            FaceSmash is a social media REST API built using Node.js,
+            Express.js and Supabase PostgreSQL.
+        </p>
+        <p>
+            It supports user authentication, friendships, posts,
+            and administrative management.
+        </p>
+
+        <strong>Base URL:</strong>
+        <pre>https://facesmash-backend-production.up.railway.app/v1</pre>
+
+        <strong>Authentication:</strong>
+        <p>
+            Protected endpoints require a valid Supabase access token
+            in the Authorization header.
+        </p>
+
+        <pre>Authorization: Bearer YOUR_ACCESS_TOKEN</pre>
+    </div>
+
+    <h2>Authentication</h2>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="route">/signup</span>
+            <span class="auth">Public</span>
+        </div>
+        <p>Register a new FaceSmash account.</p>
+
+        <strong>Request Body</strong>
+        <pre>{
+  "email": "user@example.com",
+  "password": "password123",
+  "username": "jeremy"
+}</pre>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="route">/login</span>
+            <span class="auth">Public</span>
+        </div>
+        <p>Authenticate a user and obtain an access token.</p>
+
+        <strong>Request Body</strong>
+        <pre>{
+  "email": "user@example.com",
+  "password": "password123"
+}</pre>
+    </div>
+
+    <h2>Users</h2>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="route">/users</span>
+            <span class="auth">Authentication required</span>
+        </div>
+        <p>Retrieve the list of registered users.</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="route">/users/:id</span>
+            <span class="auth">Authentication required</span>
+        </div>
+        <p>Retrieve information about a specific user.</p>
+    </div>
+
+    <h2>Friendships</h2>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="route">/friends/:id</span>
+            <span class="auth">Authentication required</span>
+        </div>
+        <p>Add another user as a friend.</p>
+        <p>The authenticated user is identified through the access token.</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="route">/friends</span>
+            <span class="auth">Authentication required</span>
+        </div>
+        <p>Retrieve the authenticated user's friends list.</p>
+    </div>
+
+    <h2>Posts</h2>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="route">/posts</span>
+            <span class="auth">Authentication required</span>
+        </div>
+        <p>Retrieve posts that the authenticated user is allowed to view.</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="route">/posts</span>
+            <span class="auth">Authentication required</span>
+        </div>
+        <p>Create a new post.</p>
+
+        <strong>Request Body</strong>
+        <pre>{
+  "content": "Hello FaceSmash!",
+  "visibility": "Public"
+}</pre>
+
+        <p>
+            Visibility can be <code>Public</code> or <code>Friends</code>.
+            Post content is limited to 250 characters.
+        </p>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method PATCH">PATCH</span>
+            <span class="route">/posts/:id</span>
+            <span class="auth">Authentication required</span>
+        </div>
+        <p>Edit an existing post. Normal users can edit their own posts;
+            administrators can edit any post.</p>
+
+        <strong>Request Body</strong>
+        <pre>{
+  "content": "Updated post!",
+  "visibility": "Friends"
+}</pre>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="route">/posts/:id</span>
+            <span class="auth">Authentication required</span>
+        </div>
+        <p>Delete a post. Normal users can delete their own posts;
+            administrators can delete any post.</p>
+    </div>
+
+    <h2>Administration</h2>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="route">/admin/users</span>
+            <span class="auth">Admin only</span>
+        </div>
+        <p>Retrieve all registered users for administrative management.</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method PATCH">PATCH</span>
+            <span class="route">/admin/users/:id/ban</span>
+            <span class="auth">Admin only</span>
+        </div>
+        <p>Suspend a user's account.</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="route">/admin/users/:id</span>
+            <span class="auth">Admin only</span>
+        </div>
+        <p>Delete a user account. Associated records are also deleted
+            according to the database foreign key cascade rules.</p>
+    </div>
+
+    <h2>Response Format</h2>
+
+    <p>Successful responses use a JSON response format.</p>
+
+    <pre>{
+  "success": true,
+  "data": {}
+}</pre>
+
+    <p>Error responses use a consistent JSON structure.</p>
+
+    <pre>{
+  "success": false,
+  "error": {
+    "status": 400,
+    "title": "Bad Request",
+    "detail": "Something went wrong."
+  }
+}</pre>
+
+</div>
+
+<footer>
+    FaceSmash API Documentation
+</footer>
+
+</body>
+</html>

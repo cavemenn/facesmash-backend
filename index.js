@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require("express");
 const cors = require('cors');
 // const rateLimit = require('express-rate-limit');
+const path = require('path');
 const helmet = require('helmet');
 
 const { verifySession, verifyAdmin } = require('./middleware')
@@ -63,6 +64,11 @@ v1.patch('/admin/users/:id/unban', verifySession, verifyAdmin, h.unbanUser);
 v1.delete('/admin/users/:id', verifySession, verifyAdmin, h.deleteUser);
 
 app.use('/v1',v1);
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
