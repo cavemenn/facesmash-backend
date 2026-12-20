@@ -387,7 +387,7 @@ async function editPost(req, res, next){
         const postId = req.params.id;
 
         const { rows } = await pool.query(
-            `SELECT id, user_id, content, visibility
+            `SELECT id, user_id, title, content, visibility
             FROM facesmash_posts
             WHERE id = $1`,
             [postId]
@@ -403,12 +403,19 @@ async function editPost(req, res, next){
             return next(new ApiError(403, 'Forbidden', 'You can only edit your own posts'))
         }
 
+        const title = req.body?.title;
         const content = req.body?.content;
         const visibility = req.body?.visibility;
 
-        if(content === undefined && visibility === undefined){
+        if(title === undefined && content === undefined && visibility === undefined){
             return next(new ApiError(400, 'Bad Request', 'Provide content or visibility to update'))
         }
+
+        if (title !== undefined && typeof title !== 'string'){
+            return next(new ApiError(400, 'Bad Request', 'Title must be a string'))
+        }
+
+        const updatedTitle = title === undefined ? post.title : title.trim();
 
         if (content !== undefined && typeof content !== 'string'){
             return next(new ApiError(400, 'Bad Request', 'Content must be a string'))
