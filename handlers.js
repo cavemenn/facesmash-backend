@@ -126,7 +126,7 @@ async function addFriend(req, res, next){
 async function removeFriend(req, res, next){
     try {
         const userId = req.user.id;
-        const friendId = req.body.friend_id;
+        const friendId = req.params.friend_id;
         const uuidRegex =/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
         if (typeof friendId !== 'string' || !friendId.trim()) {
