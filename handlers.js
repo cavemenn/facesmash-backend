@@ -153,8 +153,17 @@ async function getFriends(req, res, next){
 async function createPost(req, res, next) {
     try {
         const userId = req.user.id;
+        const title = req.body?.title;
         const content = req.body?.content;
         const visibility = req.body?.visibility ?? 'Public';
+
+        if (typeof title !== 'string' || !title.trim()){
+            return next(new ApiError(400, 'Bad Request', 'Post title is required'))
+        }
+
+        if (title.trim().length > 100){
+            return next(new ApiError(400, 'Bad Request', 'Post title cannot exceed 100 characters'))
+        }
 
         if (typeof content !== 'string' || !content.trim()){
             return next(new ApiError(400, 'Bad Request', 'Post content is required'))
@@ -169,10 +178,10 @@ async function createPost(req, res, next) {
         }
 
         const { rows } = await pool.query(
-            `INSERT INTO facesmash_posts (user_id, content, visibility)
-            VALUES ($1, $2, $3)
-            RETURNING id, user_id, content, visibility, created_at`,
-            [userId,content.trim(),visibility.trim()]
+            `INSERT INTO facesmash_posts (user_id, title, content, visibility)
+            VALUES ($1, $2, $3, $4)
+            RETURNING id, user_id, title, content, visibility, created_at`,
+            [userId,title.trim(),content.trim(),visibility.trim()]
         )
 
         return sendSuccess(res, { post: rows[0] }, {}, 201);
@@ -191,6 +200,7 @@ async function getPosts(req, res, next) {
                 p.id,
                 p.user_id,
                 u.username,
+                p.title,
                 p.content,
                 p.visibility,
                 p.created_at
