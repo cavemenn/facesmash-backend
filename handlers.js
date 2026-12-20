@@ -435,10 +435,10 @@ async function editPost(req, res, next){
 
         const result = await pool.query(
             `UPDATE facesmash_posts
-            SET content = $1, visibility = $2
-            WHERE id = $3
-            RETURNING id, user_id, content, visibility, created_at`,
-            [updatedContent, updatedVisibility, postId]
+            SET title = $1, content = $2, visibility = $3
+            WHERE id = $4
+            RETURNING id, user_id, title, content, visibility, created_at`,
+            [updatedTitle, updatedContent, updatedVisibility, postId]
         )
 
         return sendSuccess(res, { post: result.rows[0] });
